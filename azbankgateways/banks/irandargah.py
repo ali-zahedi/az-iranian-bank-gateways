@@ -1,46 +1,47 @@
 import logging
 
-import requests
-
 from azbankgateways.banks import BaseBank
+from azbankgateways.banks.mixins import RestBankMixin
 from azbankgateways.exceptions import SettingDoesNotExist
-from azbankgateways.exceptions.exceptions import (
-    BankGatewayConnectionError,
-    BankGatewayRejectPayment,
-)
+from azbankgateways.exceptions.exceptions import BankGatewayRejectPayment
 from azbankgateways.models import BankType, CurrencyEnum, PaymentStatus
-from azbankgateways.utils import get_json
 
 
-class IranDargah(BaseBank):
-    _merchant_code = None
+class IranDargah(RestBankMixin, BaseBank):
+    _api_key = None
     _sandbox = False
 
     def __init__(self, **kwargs):
+        self._gateway_url = ""
         kwargs.setdefault("SANDBOX", 0)
         super().__init__(**kwargs)
         self.set_gateway_currency(CurrencyEnum.IRR)
-        self._sandbox = kwargs.get("SANDBOX", 0) == 1
+        self._sandbox = bool(kwargs.get("SANDBOX", 0))
 
-        base_url = "https://dargaah.ir"
-        if self._sandbox:
-            base_url += "/sandbox"
-
-        self._payment_url = f"{base_url}/payment"
-        self._startpay_url = f"{base_url}/ird/startpay/"
-        self._verify_url = f"{base_url}/verification"
+        base_url = "https://sandbox.irandargah.com" if self._sandbox else "https://api.irandargah.com"
+        self._payment_url = f"{base_url}/v2/payments"
+        self._verify_url = f"{base_url}/v2/verifications"
 
     def get_bank_type(self):
         return BankType.IRANDARGAH
 
     def set_default_settings(self):
-        for item in ["MERCHANT_CODE"]:
-            if item not in self.default_setting_kwargs:
-                raise SettingDoesNotExist(f"{item} not in settings")
-            setattr(self, f"_{item.lower()}", self.default_setting_kwargs[item])
+        api_key = self.default_setting_kwargs.get("API_KEY") or self.default_setting_kwargs.get(
+            "MERCHANT_CODE"
+        )
+        if not api_key:
+            raise SettingDoesNotExist("API_KEY or MERCHANT_CODE not in settings")
+        self._api_key = api_key
+
+    def _headers(self):
+        return {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
 
     def _get_gateway_payment_url_parameter(self):
-        return f"{self._startpay_url}{self.get_reference_number()}"
+        return self._gateway_url
 
     def _get_gateway_payment_parameter(self):
         return {}
@@ -49,42 +50,54 @@ class IranDargah(BaseBank):
         return "GET"
 
     def get_pay_data(self):
-        return {
-            "merchantID": self._merchant_code,
-            "amount": self.get_gateway_amount(),
-            "callbackURL": self._get_gateway_callback_url(),
-            "orderId": str(self.get_tracking_code()),
-            **self.get_custom_data(),
+        data = {
+            "amount": int(self.get_gateway_amount()),
+            "callback_url": self._get_gateway_callback_url(),
+            "order_id": str(self.get_tracking_code()),
         }
+        if self.get_mobile_number():
+            data["mobile"] = self.get_mobile_number()
+        data.update(self.get_custom_data())
+        return data
 
     def prepare_pay(self):
         super().prepare_pay()
 
     def pay(self):
         super().pay()
-        data = self.get_pay_data()
-        result = self._send_data(api=self._payment_url, data=data)
-        if result["status"] == 200:
-            self._set_reference_number(result["authority"])
+        status_code, result = self._request_json(
+            self._payment_url,
+            data=self.get_pay_data(),
+            headers=self._headers(),
+        )
+        data = result.get("data") or {}
+        msg = result.get("message") or (result.get("error") or {}).get("message") or "no message"
+        self._set_transaction_status_text(msg)
+
+        authority = data.get("authority")
+        gateway_url = data.get("gateway_url") or data.get("payment_url")
+        if status_code in (200, 201) and result.get("success") and authority and gateway_url:
+            self._gateway_url = gateway_url
+            self._set_reference_number(str(authority))
         else:
-            logging.critical("IranDargah reject payment: %s", result.get("message"))
+            logging.critical("IranDargah reject payment: %s", msg)
             raise BankGatewayRejectPayment(self.get_transaction_status_text())
 
     def prepare_verify_from_gateway(self):
         super().prepare_verify_from_gateway()
-        authority = self.get_request().POST.get("authority")
-        self._set_reference_number(authority)
+        request = self.get_request()
+        authority = request.GET.get("authority") or request.POST.get("authority")
+        self._set_reference_number(str(authority))
         self._set_bank_record()
 
     def verify_from_gateway(self, request):
         super().verify_from_gateway(request)
 
     def get_verify_data(self):
+        super().get_verify_data()
         return {
-            "merchantID": self._merchant_code,
             "authority": self.get_reference_number(),
-            "amount": self.get_gateway_amount(),
-            "orderId": str(self.get_tracking_code()),
+            "amount": int(self.get_gateway_amount()),
         }
 
     def prepare_verify(self, tracking_code):
@@ -92,24 +105,17 @@ class IranDargah(BaseBank):
 
     def verify(self, transaction_code):
         super().verify(transaction_code)
-        data = self.get_verify_data()
-        result = self._send_data(api=self._verify_url, data=data)
+        status_code, result = self._request_json(
+            self._verify_url,
+            data=self.get_verify_data(),
+            headers=self._headers(),
+        )
+        msg = result.get("message") or (result.get("error") or {}).get("message") or "no message"
+        self._set_transaction_status_text(msg)
 
-        if result.get("status") in [100, 101]:
+        if status_code in (200, 201) and result.get("success"):
             self._set_payment_status(PaymentStatus.COMPLETE)
+            self._save_extra_information(result)
         else:
             self._set_payment_status(PaymentStatus.CANCEL_BY_USER)
-            logging.debug("IranDargah verify failed: %s", result.get("message"))
-
-    def _send_data(self, api, data):
-        try:
-            response = requests.post(api, json=data, timeout=self.get_timeout())
-            response.raise_for_status()
-        except requests.RequestException as e:
-            logging.exception("IranDargah connection error: %s", e)
-            raise BankGatewayConnectionError()
-
-        result = get_json(response)
-        msg = result.get("message", "no message")
-        self._set_transaction_status_text(msg)
-        return result
+            logging.debug("IranDargah verify failed: %s", msg)

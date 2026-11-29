@@ -18,13 +18,55 @@
 <div dir="rtl">
 
 1. **درگاه پرداخت بانک ملی ایران (BMI)** - [**وبسایت**](https://sadadpsp.ir/) | [**مستندات**](docs/providers-documents/melli-1.10.pdf)
-1. **درگاه پرداخت بانک سامان (SEP)** - [**وبسایت**](https://www.sep.ir/) | [**مستندات**](docs/providers-documents/saman-3.3.pdf)
-1. **درگاه پرداخت زرین پال** - [**وبسایت**](https://www.zarinpal.com/) | [**مستندات**](https://www.zarinpal.com/docs/paymentGateway/)
-1. **درگاه پرداخت زیبال** - [**وبسایت**](https://zibal.ir/) | [**مستندات**](https://help.zibal.ir/IPG/API/)
-1. **درگاه پرداخت باهمتا** - [**وبسایت**](https://bahamta.com/) | [**مستندات**](https://webpay.bahamta.com/doc/api)
-1. **درگاه به پرداخت** - [**وبسایت**](https://www.behpardakht.ir/index.html) | [**مستندات**](docs/providers-documents/mellat-1.29.pdf)
-1. **درگاه ایران درگاه** - [**وبسایت**](https://irandargah.com/) | [**مستندات**](https://docs.irandargah.com/)
-1. **درگاه آسان پرداخت** - [**وبسایت**](https://asanpardakht.ir/) | [**مستندات**](docs/providers-documents/asanpardakht-3.6.pdf)
+1. **درگاه پرداخت بانک سامان (SEP / Saman)** - [**وبسایت**](https://www.sep.ir/) | [**مستندات**](docs/providers-documents/saman-3.3.pdf)
+1. **درگاه پرداخت زرین پال (Zarinpal)** - [**وبسایت**](https://www.zarinpal.com/) | [**مستندات**](https://www.zarinpal.com/docs/paymentGateway/)
+1. **درگاه پرداخت زیبال (Zibal)** - [**وبسایت**](https://zibal.ir/) | [**مستندات**](https://help.zibal.ir/IPG/API/)
+1. **درگاه پرداخت باهمتا (Bahamta)** - [**وبسایت**](https://bahamta.com/) | [**مستندات**](https://webpay.bahamta.com/doc/api)
+1. **درگاه به پرداخت ملت (Mellat)** - [**وبسایت**](https://www.behpardakht.ir/index.html) | [**مستندات**](docs/providers-documents/mellat-1.29.pdf)
+1. **درگاه ایران درگاه (IranDargah)** - [**وبسایت**](https://irandargah.com/) | [**مستندات**](https://docs.irandargah.com/)
+1. **درگاه آسان پرداخت (AsanPardakht)** - [**وبسایت**](https://asanpardakht.ir/) | [**مستندات**](docs/providers-documents/asanpardakht-3.6.pdf)
+1. **درگاه پرداخت تجارت الکترونیک پارسیان (Parsian)**
+1. **درگاه پرداخت الکترونیک پاسارگاد (Pasargad)**
+1. **درگاه پرداخت ایران کیش (Irankish)**
+1. **درگاه پرداخت الکترونیک سپهر صادرات (Sepehr)**
+1. **درگاه پرداخت نوین آرین (PNA)**
+1. **درگاه پرداخت پی‌پینگ (Payping)**
+1. **درگاه پرداخت وندار (Vandar)**
+1. **درگاه پرداخت نکست‌پی (Nextpay)**
+1. **درگاه پرداخت جیبیت (Jibit)**
+1. **درگاه آقای پرداخت (Aqayepardakht)**
+1. **درگاه آتی‌پی (Atipay)**
+1. **درگاه داراکارت (Daracard)**
+1. **درگاه فن‌آوا کارت (Fanavacard)**
+1. **درگاه گویاپی (Gooyapay)**
+1. **درگاه مینی‌پی (Minipay)**
+1. **درگاه نوینوپی (Novinopay)**
+1. **درگاه امیدپی / ساینا کارت (Omidpay)**
+1. **درگاه پاناپال (Panapal)**
+1. **درگاه پارس‌پال (Parspal)**
+1. **درگاه پی‌فا (Payfa)**
+1. **درگاه پی‌استار (Paystar)**
+1. **درگاه پولام (Poolam)**
+1. **درگاه رایان‌پای (Rayanpay)**
+1. **درگاه بانک رفاه (Refah)**
+1. **درگاه سپرده (Sepordeh)**
+1. **درگاه شپا (Shepa)**
+1. **درگاه سیزپی (Sizpay)**
+1. **درگاه امانت تومن (Toman)**
+1. **درگاه اعتباری ازکی‌وام (Azki)**
+1. **درگاه اعتباری باجت (Bajet)**
+1. **درگاه دیجی‌فای (Digify)**
+1. **درگاه دیجی‌پی (Digipay)**
+1. **درگاه اعتباری اعتبارینو (Etebarino)**
+1. **درگاه اعتباری اسنپ‌پی (SnappPay)**
+1. **درگاه اعتباری ترب‌پی (TorobPay)**
+1. **درگاه بیت‌پی (Bitpay)**
+1. **درگاه رمزارزی کریپتوموس (Cryptomus)**
+1. **درگاه پی‌پال (Paypal)**
+1. **درگاه اسکریل (Skrill)**
+1. **درگاه استرایپ (Stripe)**
+1. **درگاه زندیت (Xendit)**
+1. **درگاه یک‌پی (Yekpay)**
 
 </div>
 
@@ -90,6 +132,185 @@
              "MERCHANT_CONFIGURATION_ID": "<YOUR MERCHANT CONFIGURATION ID>",
              "USERNAME": "<YOUR USERNAME>",
              "PASSWORD": "<YOUR PASSWORD>",
+         },
+         "PARSIAN": {
+             "MERCHANT_CODE": "<YOUR LOGIN ACCOUNT>",
+         },
+         "PASARGAD": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "TERMINAL_CODE": "<YOUR TERMINAL CODE>",
+             # "BASE_URL": "https://pep.shaparak.ir/dorsa1",  # اختیاری
+         },
+         "IRANKISH": {
+             "TERMINAL_CODE": "<YOUR TERMINAL ID>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "ACCEPTOR_ID": "<YOUR ACCEPTOR ID>",
+             "PUB_KEY": "<YOUR PUBLIC KEY PEM>",
+         },
+         "SEPEHR": {
+             "TERMINAL_CODE": "<YOUR TERMINAL ID>",
+         },
+         "PNA": {
+             "CORPORATION_PIN": "<YOUR CORPORATION PIN>",
+         },
+         "SAMAN": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+             # "PASSWORD": "<YOUR PASSWORD>",  # اختیاری برای Reverse
+         },
+         "PAYPING": {
+             "MERCHANT_CODE": "<YOUR TOKEN>",
+         },
+         "VANDAR": {
+             "MERCHANT_CODE": "<YOUR API KEY>",
+         },
+         "NEXTPAY": {
+             "MERCHANT_CODE": "<YOUR API KEY>",
+         },
+         "JIBIT": {
+             "API_KEY": "<YOUR API KEY>",
+             "API_SECRET": "<YOUR API SECRET>",
+         },
+         "AQAYEPARDAKHT": {
+             "PIN": "<YOUR PIN>",
+             "SANDBOX": False,
+         },
+         "ATIPAY": {
+             "API_KEY": "<YOUR API KEY>",
+         },
+         "DARACARD": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+             "TERMINAL_CODE": "<YOUR TERMINAL ID>",
+         },
+         "FANAVACARD": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+         },
+         "GOOYAPAY": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+         },
+         "MINIPAY": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+         },
+         "NOVINOPAY": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+         },
+         "OMIDPAY": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+         },
+         "PANAPAL": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+         },
+         "PARSPAL": {
+             "MERCHANT_CODE": "<YOUR API KEY>",
+             "SANDBOX": False,
+         },
+         "PAYFA": {
+             "API_KEY": "<YOUR API KEY>",
+         },
+         "PAYSTAR": {
+             "GATEWAY_ID": "<YOUR GATEWAY ID>",
+             "SIGN_KEY": "<YOUR SIGN KEY>",
+         },
+         "POOLAM": {
+             "MERCHANT_CODE": "<YOUR API KEY>",
+         },
+         "RAYANPAY": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "CLIENT_ID": "<YOUR CLIENT ID>",
+         },
+         "REFAH": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "TERMINAL_CODE": "<YOUR TERMINAL NUMBER>",
+         },
+         "SEPORDEH": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+             # "MODE": "normal",  # normal | direct
+         },
+         "SHEPA": {
+             "MERCHANT_CODE": "<YOUR API KEY>",
+             "SANDBOX": False,
+         },
+         "SIZPAY": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+             "TERMINAL_CODE": "<YOUR TERMINAL ID>",
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+         },
+         "TOMAN": {
+             "SHOP_SLUG": "<YOUR SHOP SLUG>",
+             "AUTH_CODE": "<YOUR AUTH CODE>",
+         },
+         "AZKI": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
+             "KEY": "<YOUR HEX KEY>",
+         },
+         "BAJET": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "TERMINAL_CODE": "<YOUR TERMINAL ID>",
+         },
+         "DIGIFY": {
+             "API_KEY": "<YOUR API KEY>",
+             "BASE_URL": "<YOUR DIGIFY BASE URL>",
+         },
+         "DIGIPAY": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "CLIENT_ID": "<YOUR CLIENT ID>",
+             "CLIENT_SECRET": "<YOUR CLIENT SECRET>",
+         },
+         "ETEBARINO": {
+             "MERCHANT_CODE": "<YOUR MERCHANT CODE>",
+             "TERMINAL_CODE": "<YOUR TERMINAL CODE>",
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+         },
+         "SNAPPPAY": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "CLIENT_ID": "<YOUR CLIENT ID>",
+             "CLIENT_SECRET": "<YOUR CLIENT SECRET>",
+         },
+         "TOROBPAY": {
+             "USERNAME": "<YOUR USERNAME>",
+             "PASSWORD": "<YOUR PASSWORD>",
+             "CLIENT_ID": "<YOUR CLIENT ID>",
+             "CLIENT_SECRET": "<YOUR CLIENT SECRET>",
+         },
+         "BITPAY": {
+             "API_TOKEN": "<YOUR API TOKEN>",
+         },
+         "CRYPTOMUS": {
+             "MERCHANT_CODE": "<YOUR MERCHANT UUID>",
+             "API_KEY": "<YOUR API KEY>",
+             # "CURRENCY_CODE": "USD",
+         },
+         "PAYPAL": {
+             "CLIENT_ID": "<YOUR CLIENT ID>",
+             "CLIENT_SECRET": "<YOUR CLIENT SECRET>",
+             "SANDBOX": False,
+             # "CURRENCY_CODE": "USD",
+         },
+         "SKRILL": {
+             "MERCHANT_EMAIL": "<YOUR MERCHANT EMAIL>",
+             "MQI_PASSWORD": "<YOUR MQI PASSWORD>",
+             # "CURRENCY_CODE": "USD",
+         },
+         "STRIPE": {
+             "SECRET_KEY": "<YOUR STRIPE SECRET KEY>",
+             # "CURRENCY_CODE": "usd",
+         },
+         "XENDIT": {
+             "SECRET_KEY": "<YOUR XENDIT SECRET KEY>",
+             # "CURRENCY_CODE": "IDR",
+         },
+         "YEKPAY": {
+             "MERCHANT_CODE": "<YOUR MERCHANT ID>",
          },
      },
      "IS_SAMPLE_FORM_ENABLE": True,  # اختیاری و پیش فرض غیر فعال است
