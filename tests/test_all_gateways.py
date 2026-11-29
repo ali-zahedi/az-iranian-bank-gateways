@@ -29,6 +29,27 @@ def make_http_response(status_code=200, json_data=None, text=""):
 
 GATEWAY_SPECS = [
     {
+        "bank_type": BankType.IRANDARGAH,
+        "settings": {"API_KEY": "idg_test_123", "SANDBOX": 1},
+        "kind": "http",
+        "pay_responses": [
+            make_http_response(
+                201,
+                {
+                    "success": True,
+                    "data": {
+                        "authority": "idg-auth-1",
+                        "gateway_url": "https://sandbox.irandargah.com/pay/idg-auth-1",
+                    },
+                },
+            )
+        ],
+        "callback": {"GET": {"authority": "idg-auth-1"}},
+        "verify_responses": [
+            make_http_response(200, {"success": True, "data": {"ref_id": "idg-ref-1", "status": "VERIFIED"}})
+        ],
+    },
+    {
         "bank_type": BankType.PARSIAN,
         "settings": {"MERCHANT_CODE": "test-pin"},
         "kind": "soap",
